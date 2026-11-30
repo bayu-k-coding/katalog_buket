@@ -37,20 +37,41 @@ const formatRupiah = (val) => {
 };
 
 const loadSnapScript = (snapUrl, clientKey) => {
-  if (!snapUrl) return;
-  const existingScript = document.getElementById('midtrans-snap-script');
-  if (existingScript) {
-    if (existingScript.src === snapUrl) return;
-    existingScript.remove();
+  if (!snapUrl) return Promise.resolve(false);
+
+  if (window.snap && typeof window.snap.pay === 'function') {
+    const existingScript = document.getElementById('midtrans-snap-script');
+    if (existingScript && existingScript.src === snapUrl) {
+      return Promise.resolve(true);
+    }
   }
-  const script = document.createElement('script');
-  script.id = 'midtrans-snap-script';
-  script.src = snapUrl;
-  if (clientKey) {
-    script.setAttribute('data-client-key', clientKey);
-  }
-  script.async = true;
-  document.body.appendChild(script);
+
+  return new Promise((resolve) => {
+    const existingScript = document.getElementById('midtrans-snap-script');
+    if (existingScript) {
+      if (existingScript.src === snapUrl) {
+        if (window.snap && typeof window.snap.pay === 'function') {
+          resolve(true);
+          return;
+        }
+        existingScript.addEventListener('load', () => resolve(Boolean(window.snap)), { once: true });
+        existingScript.addEventListener('error', () => resolve(false), { once: true });
+        return;
+      }
+      existingScript.remove();
+    }
+
+    const script = document.createElement('script');
+    script.id = 'midtrans-snap-script';
+    script.src = snapUrl;
+    if (clientKey) {
+      script.setAttribute('data-client-key', clientKey);
+    }
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.snap));
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
 };
 
 const PaymentGatewayPage = () => {
@@ -63,6 +84,7 @@ const PaymentGatewayPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [pendingMsg, setPendingMsg] = useState('');
   const [copiedField, setCopiedField] = useState(null);
   const [showOrderDetails, setShowOrderDetails] = useState(true);
 
@@ -70,20 +92,27 @@ const PaymentGatewayPage = () => {
   const [midtransLoading, setMidtransLoading] = useState(false);
   const [snapToken, setSnapToken] = useState(null);
   const [snapRedirectUrl, setSnapRedirectUrl] = useState(null);
+  const snapConfigRef = useRef({ snap_js: '', client_key: '' });
 
   // Countdown timer state (simulasi 30 menit)
   const [timeLeft, setTimeLeft] = useState(30 * 60);
 
   // Fetch data invoice pesanan
-  const fetchInvoice = async () => {
-    setIsLoading(true);
-    setErrorMsg('');
+  const fetchInvoice = async (silent = false) => {
+    if (!silent) {
+      setIsLoading(true);
+      setErrorMsg('');
+    }
     try {
       const res = await paymentGatewayService.getInvoice(orderId);
       if (res?.data) {
         setOrder(res.data.order);
         setPaymentMethod(res.data.payment_method || res.data.order?.payment_method);
         if (res.data.midtrans?.snap_js) {
+          snapConfigRef.current = {
+            snap_js: res.data.midtrans.snap_js,
+            client_key: res.data.midtrans.client_key
+          };
           loadSnapScript(res.data.midtrans.snap_js, res.data.midtrans.client_key);
         }
       } else {
@@ -91,13 +120,17 @@ const PaymentGatewayPage = () => {
       }
     } catch (err) {
       console.error('Gagal mengambil data transaksi:', err);
-      setErrorMsg(
-        err.response?.data?.message ||
-        err.message ||
-        'Gagal memuat rincian pembayaran. Silakan periksa kembali pesanan Anda.'
-      );
+      if (!silent) {
+        setErrorMsg(
+          err.response?.data?.message ||
+          err.message ||
+          'Gagal memuat rincian pembayaran. Silakan periksa kembali pesanan Anda.'
+        );
+      }
     } finally {
-      setIsLoading(false);
+      if (!silent) {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -149,7 +182,7 @@ const PaymentGatewayPage = () => {
     }, 2500);
   };
 
-  // Eksekusi pembayaran instan via Payment Gateway
+  // Eksekusi konfirmasi pembayaran
   const handlePayNow = async (channelName) => {
     if (!orderId) return;
     setIsProcessing(true);
@@ -158,12 +191,17 @@ const PaymentGatewayPage = () => {
       const res = await paymentGatewayService.pay(orderId, channelName);
       if (res?.data) {
         setOrder(res.data);
+        if (res.data.status_pembayaran !== 'lunas') {
+          setPendingMsg(res?.message || 'Pembayaran sedang dikonfirmasi. Halaman ini akan diperbarui otomatis.');
+        } else {
+          setPendingMsg('');
+        }
       }
     } catch (err) {
       console.error('Gagal memproses pembayaran:', err);
       setErrorMsg(
         err.response?.data?.message ||
-        'Terjadi kendala saat memverifikasi pembayaran. Silakan coba kembali.'
+        'Terjadi kendala saat memproses pembayaran. Silakan coba kembali.'
       );
     } finally {
       setIsProcessing(false);
@@ -175,6 +213,7 @@ const PaymentGatewayPage = () => {
     if (!orderId) return;
     setMidtransLoading(true);
     setErrorMsg('');
+    setPendingMsg('');
 
     try {
       const res = await paymentGatewayService.createMidtransToken(orderId);
@@ -187,27 +226,31 @@ const PaymentGatewayPage = () => {
         setSnapToken(res.token);
         setSnapRedirectUrl(res.redirect_url);
 
+        const snapUrl = res.snap_js || snapConfigRef.current.snap_js;
+        const clientKey = res.client_key || snapConfigRef.current.client_key;
+        if (snapUrl && (!window.snap || typeof window.snap.pay !== 'function')) {
+          await loadSnapScript(snapUrl, clientKey);
+        }
+
         // Jika Snap script sudah siap di browser
         if (window.snap && typeof window.snap.pay === 'function') {
           window.snap.pay(res.token, {
             onSuccess: async (result) => {
-              console.log('Payment Success:', result);
               await handlePayNow(`Pembayaran Online (${result?.payment_type || 'Otomatis'})`);
             },
-            onPending: (result) => {
-              console.log('Payment Pending:', result);
-              fetchInvoice();
+            onPending: () => {
+              setPendingMsg('Pembayaran Anda sedang menunggu penyelesaian. Status akan otomatis diperbarui setelah pembayaran diterima.');
+              fetchInvoice(true);
             },
-            onError: (result) => {
-              console.error('Payment Error:', result);
-              setErrorMsg('Transaksi dibatalkan atau terkendala.');
+            onError: () => {
+              setErrorMsg('Transaksi dibatalkan atau terkendala. Silakan coba lagi.');
             },
             onClose: () => {
-              console.log('Payment Window Closed');
+              fetchInvoice(true);
             }
           });
         } else if (res.redirect_url) {
-          // Fallback jika browser memblokir iframe: buka tab baru
+          // Fallback jika script popup gagal dimuat
           window.open(res.redirect_url, '_blank');
         }
       } else {
@@ -451,18 +494,33 @@ const PaymentGatewayPage = () => {
                     </div>
                   </div>
 
+                  {/* Alert Error / Pending */}
+                  {errorMsg && (
+                    <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-start gap-2.5 text-xs text-rose-800">
+                      <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <span>{errorMsg}</span>
+                    </div>
+                  )}
+
+                  {pendingMsg && !errorMsg && (
+                    <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-2.5 text-xs text-amber-900">
+                      <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <span>{pendingMsg}</span>
+                    </div>
+                  )}
+
                   {/* Main Action Button: Opens Snap Popup */}
                   <div className="space-y-2">
                     <button
                       type="button"
-                      disabled={midtransLoading}
+                      disabled={midtransLoading || isProcessing}
                       onClick={handleOpenSnapPayment}
                       className="w-full py-3.5 px-6 bg-primary hover:bg-primary-hover text-white font-bold text-sm rounded-2xl flex items-center justify-center gap-2.5 shadow-elevated transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
                     >
-                      {midtransLoading ? (
+                      {midtransLoading || isProcessing ? (
                         <>
                           <RefreshCw className="w-5 h-5 animate-spin" />
-                          <span>Mempersiapkan Pembayaran...</span>
+                          <span>{isProcessing ? 'Mengonfirmasi Pembayaran...' : 'Mempersiapkan Pembayaran...'}</span>
                         </>
                       ) : (
                         <>

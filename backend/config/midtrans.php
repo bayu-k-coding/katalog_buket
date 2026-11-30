@@ -1,13 +1,16 @@
 <?php
 
+$isProduction = filter_var(env('MIDTRANS_IS_PRODUCTION', false), FILTER_VALIDATE_BOOLEAN);
+
 return [
-    'server_key' => env('MIDTRANS_SERVER_KEY', 'SB-Mid-server-18lCGy2EhiHSpt8jJ9Bl4B9C'),
-    'client_key' => env('MIDTRANS_CLIENT_KEY', 'Mid-client-pDgZI-OMnkti_hva'),
-    'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
-    'snap_url' => env('MIDTRANS_IS_PRODUCTION', false)
+    'server_key' => env('MIDTRANS_SERVER_KEY', ''),
+    'client_key' => env('MIDTRANS_CLIENT_KEY', ''),
+    'is_production' => $isProduction,
+    'frontend_url' => rtrim((string) env('FRONTEND_URL', 'http://localhost:3000'), '/'),
+    'snap_url' => $isProduction
         ? 'https://app.midtrans.com/snap/v1/transactions'
         : 'https://app.sandbox.midtrans.com/snap/v1/transactions',
-    'snap_js' => env('MIDTRANS_IS_PRODUCTION', false)
+    'snap_js' => $isProduction
         ? 'https://app.midtrans.com/snap/snap.js'
         : 'https://app.sandbox.midtrans.com/snap/snap.js',
 ];

@@ -48,9 +48,9 @@ class PaymentGatewayController extends Controller
                 'qris_method' => $qrisMethod,
                 'bank_methods' => $bankMethods,
                 'midtrans' => [
-                    'client_key' => config('midtrans.client_key', 'Mid-client-pDgZI-OMnkti_hva'),
-                    'snap_js' => config('midtrans.snap_js', 'https://app.sandbox.midtrans.com/snap/snap.js'),
-                    'is_production' => config('midtrans.is_production', false),
+                    'client_key' => config('midtrans.client_key'),
+                    'snap_js' => config('midtrans.snap_js'),
+                    'is_production' => (bool) config('midtrans.is_production', false),
                 ]
             ]
         ]);
@@ -101,6 +101,11 @@ class PaymentGatewayController extends Controller
     {
         $order = Order::with(['items.product', 'pelanggan', 'user'])->findOrFail($orderId);
 
+        if ($order->status_pembayaran !== 'lunas' && $order->gateway_order_id) {
+            $this->checkMidtransStatusDirectly($order);
+            $order->refresh();
+        }
+
         if ($order->status_pembayaran === 'lunas') {
             return response()->json([
                 'message' => 'Pesanan ini sudah lunas sebelumnya.',
@@ -108,8 +113,14 @@ class PaymentGatewayController extends Controller
             ]);
         }
 
-        $serverKey = config('midtrans.server_key', 'SB-Mid-server-18lCGy2EhiHSpt8jJ9Bl4B9C');
-        $snapUrl = config('midtrans.snap_url', 'https://app.sandbox.midtrans.com/snap/v1/transactions');
+        $serverKey = config('midtrans.server_key');
+        $snapUrl = config('midtrans.snap_url');
+
+        if (empty($serverKey)) {
+            return response()->json([
+                'message' => 'Konfigurasi kunci pembayaran belum diisi di server (.env).',
+            ], 500);
+        }
 
         // Midtrans mewajibkan order_id unik. Buat referensi unik yang merujuk ke pesanan ini
         $midtransOrderId = $order->kode_pesanan . '-' . time();
@@ -171,7 +182,7 @@ class PaymentGatewayController extends Controller
                 'bca_va',
             ],
             'callbacks' => [
-                'finish' => env('FRONTEND_URL', 'http://localhost:3000') . "/pesanan-saya?success=1&order_id={$order->id_pesanan}",
+                'finish' => config('midtrans.frontend_url', 'http://localhost:3000') . "/pesanan-saya?success=1&order_id={$order->id_pesanan}",
             ],
         ];
 
@@ -192,6 +203,7 @@ class PaymentGatewayController extends Controller
                     'redirect_url' => $redirectUrl,
                     'order_id' => $midtransOrderId,
                     'client_key' => config('midtrans.client_key'),
+                    'snap_js' => config('midtrans.snap_js'),
                 ]);
             }
 
@@ -302,23 +314,27 @@ class PaymentGatewayController extends Controller
             ]);
         }
 
-        // Pada mode Production, jangan percaya konfirmasi langsung dari client — wajib verifikasi ke server Midtrans
-        if (config('midtrans.is_production')) {
-            if ($order->gateway_order_id || $order->kode_pesanan) {
-                $this->checkMidtransStatusDirectly($order);
-                $order->refresh();
-            }
+        // Cek dulu status riil ke server Midtrans (berlaku untuk Sandbox maupun Production)
+        if ($order->gateway_order_id || $order->kode_pesanan) {
+            $this->checkMidtransStatusDirectly($order);
+            $order->refresh();
+        }
 
-            if ($order->status_pembayaran === 'lunas') {
-                return response()->json([
-                    'message' => 'Pembayaran telah terverifikasi resmi oleh Midtrans.',
-                    'data' => $order->load(['items.product', 'paymentMethod', 'pelanggan'])
-                ]);
-            }
-
+        if ($order->status_pembayaran === 'lunas') {
             return response()->json([
-                'message' => 'Pembayaran belum terverifikasi lunas oleh server Midtrans.'
-            ], 422);
+                'message' => 'Pembayaran telah berhasil dikonfirmasi.',
+                'is_lunas' => true,
+                'data' => $order->load(['items.product', 'paymentMethod', 'pelanggan'])
+            ]);
+        }
+
+        // Pada mode Production, jangan percaya konfirmasi langsung dari client jika server Midtrans belum settlement
+        if (config('midtrans.is_production')) {
+            return response()->json([
+                'message' => 'Pembayaran sedang diproses dan menunggu konfirmasi sistem.',
+                'is_lunas' => false,
+                'data' => $order->load(['items.product', 'paymentMethod', 'pelanggan'])
+            ]);
         }
 
         $channel = $request->input('channel', 'Pembayaran Otomatis');
@@ -331,7 +347,8 @@ class PaymentGatewayController extends Controller
         ]);
 
         return response()->json([
-            'message' => "Pembayaran berhasil diverifikasi secara otomatis!",
+            'message' => "Pembayaran berhasil dikonfirmasi!",
+            'is_lunas' => true,
             'data' => $order->load(['items.product', 'paymentMethod', 'pelanggan'])
         ]);
     }
