@@ -70,7 +70,7 @@ class ForgotPasswordController extends Controller
             ]
         );
 
-        $frontendUrl = env('FRONTEND_URL', 'http://localhost:5173');
+        $frontendUrl = config('services.frontend_url', 'http://localhost:3000');
         $resetUrl = rtrim($frontendUrl, '/') . '/reset-password?token=' . $plainToken . '&email=' . urlencode($email);
 
         // Catat di log agar di lingkungan lokal/development dapat selalu ditelusuri
@@ -80,13 +80,13 @@ class ForgotPasswordController extends Controller
 
         $sent = false;
         $mailError = null;
-        $brevoApiKey = env('BREVO_API_KEY');
+        $brevoApiKey = config('services.brevo.api_key');
 
         // 1. Pengiriman Utama: Menggunakan Brevo REST API (Sangat cepat, aman, & stabil tanpa isu port SMTP)
         if ($brevoApiKey) {
             try {
-                $senderEmail = env('MAIL_FROM_ADDRESS', 'krisdiantorobayu52@gmail.com');
-                $senderName = env('MAIL_FROM_NAME', 'Intan Buket eKatalog');
+                $senderEmail = config('services.brevo.from_address', 'krisdiantorobayu52@gmail.com');
+                $senderName = config('services.brevo.from_name', 'Intan Buket eKatalog');
 
                 $response = Http::withHeaders([
                     'api-key' => $brevoApiKey,

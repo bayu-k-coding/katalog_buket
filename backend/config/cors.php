@@ -1,5 +1,15 @@
 <?php
 
+$envOrigins = array_filter(array_map(
+    fn (string $origin) => rtrim(trim($origin), '/'),
+    explode(',', (string) env('CORS_ALLOWED_ORIGINS', ''))
+));
+
+$frontendUrl = rtrim((string) env('FRONTEND_URL', ''), '/');
+if ($frontendUrl !== '') {
+    $envOrigins[] = $frontendUrl;
+}
+
 return [
 
     /*
@@ -7,8 +17,8 @@ return [
     | Cross-Origin Resource Sharing (CORS) Configuration
     |--------------------------------------------------------------------------
     |
-    | Konfigurasi ini memungkinkan Frontend React di http://localhost:3000
-    | mengakses REST API Laravel tanpa kendala blocked by CORS policy.
+    | Mengizinkan frontend lokal maupun domain produksi (misalnya Azure Static
+    | Web Apps / App Service) via FRONTEND_URL dan CORS_ALLOWED_ORIGINS.
     |
     */
 
@@ -16,12 +26,12 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
+    'allowed_origins' => array_values(array_unique(array_merge([
         'http://localhost:3000',
         'http://127.0.0.1:3000',
         'http://localhost:5173',
-        'http://127.0.0.1:5173'
-    ],
+        'http://127.0.0.1:5173',
+    ], $envOrigins))),
 
     'allowed_origins_patterns' => [],
 
