@@ -243,7 +243,7 @@ const AdminShopProfilePage = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">
             Pengaturan Profil Toko
           </h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
@@ -285,12 +285,12 @@ const AdminShopProfilePage = () => {
           <span className="text-xs font-semibold text-textMuted">Memuat profil toko...</span>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
           {/* Left Form: Input data riil profil toko */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-borderMuted/30 shadow-soft space-y-6"
+            className="lg:col-span-7 bg-white p-5 sm:p-8 rounded-3xl border border-borderMuted/30 shadow-soft space-y-6"
           >
             {/* Section 1: Identitas & Logo Toko */}
             <div className="space-y-4">
@@ -606,7 +606,7 @@ const AdminShopProfilePage = () => {
           </form>
 
           {/* Right Column: Live Storefront Preview Card */}
-          <div className="lg:col-span-5 space-y-5 sticky top-8">
+          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-8">
             <div className="bg-[#FAF8F5] p-6 rounded-3xl border border-borderMuted/40 shadow-soft space-y-4">
               <div className="flex items-center justify-between border-b border-borderMuted/30 pb-3">
                 <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider">

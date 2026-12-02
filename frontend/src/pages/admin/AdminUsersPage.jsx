@@ -304,7 +304,7 @@ const AdminUsersPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">
             Manajemen Pengguna
           </h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
@@ -317,13 +317,13 @@ const AdminUsersPage = () => {
             onClick={fetchUsers}
             disabled={isLoading}
             title="Refresh Data"
-            className="p-2.5 bg-white border border-borderMuted/40 text-gray-700 hover:text-primary hover:border-primary rounded-xl transition-all shadow-sm disabled:opacity-50"
+            className="p-2.5 bg-white border border-borderMuted/40 text-gray-700 hover:text-primary hover:border-primary rounded-xl transition-all shadow-sm disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-primary' : ''}`} />
           </button>
           <button
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-hover shadow-sm transition-all"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-hover shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Pengguna</span>
@@ -354,10 +354,10 @@ const AdminUsersPage = () => {
         </div>
 
         {/* Role Filter Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-[#F5F3EF] rounded-xl text-xs font-medium self-start md:self-auto">
+        <div className="flex items-center gap-1.5 p-1 bg-[#F5F3EF] rounded-xl text-xs font-medium w-full md:w-auto overflow-x-auto no-scrollbar">
           <button
             onClick={() => setRoleFilter('all')}
-            className={`px-3 py-1.5 rounded-lg transition-all ${
+            className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               roleFilter === 'all'
                 ? 'bg-white text-gray-900 font-bold shadow-xs'
                 : 'text-textMuted hover:text-gray-900'
@@ -367,7 +367,7 @@ const AdminUsersPage = () => {
           </button>
           <button
             onClick={() => setRoleFilter('superadmin')}
-            className={`px-3 py-1.5 rounded-lg transition-all ${
+            className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               roleFilter === 'superadmin'
                 ? 'bg-purple-600 text-white font-bold shadow-xs'
                 : 'text-textMuted hover:text-purple-700'
@@ -377,7 +377,7 @@ const AdminUsersPage = () => {
           </button>
           <button
             onClick={() => setRoleFilter('admin')}
-            className={`px-3 py-1.5 rounded-lg transition-all ${
+            className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               roleFilter === 'admin'
                 ? 'bg-blue-600 text-white font-bold shadow-xs'
                 : 'text-textMuted hover:text-blue-700'
@@ -416,8 +416,104 @@ const AdminUsersPage = () => {
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <>
+            {/* Mobile Card List View */}
+            <div className="md:hidden divide-y divide-gray-100">
+              {filteredUsers.map((u) => {
+                const isCurrent = isSelf(u);
+                const isSuper = u.role === 'superadmin';
+                const isRowActionLoading = actionLoadingId === u.id_user;
+
+                return (
+                  <div
+                    key={u.id_user}
+                    className={`p-4 space-y-3 ${isCurrent ? 'bg-amber-50/40' : ''}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
+                            isSuper ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
+                          }`}
+                        >
+                          {u.nama_lengkap ? u.nama_lengkap.charAt(0).toUpperCase() : 'U'}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="font-bold text-sm text-gray-900 truncate">{u.nama_lengkap}</span>
+                            {isCurrent && (
+                              <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
+                                Anda
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-textMuted truncate">{u.email}</p>
+                          {u.no_telepon && (
+                            <p className="text-[11px] text-textMuted">{u.no_telepon}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          onClick={() => handleOpenEdit(u)}
+                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg cursor-pointer"
+                          title="Ubah"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        {!isCurrent && !isSuper && (
+                          <button
+                            onClick={() => setDeleteConfirmUser(u)}
+                            className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                            title="Hapus"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          isSuper
+                            ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                            : 'bg-blue-100 text-blue-800 border border-blue-200'
+                        }`}
+                      >
+                        <ShieldCheck className="w-3 h-3" />
+                        <span>{isSuper ? 'Pemilik Toko' : 'Admin'}</span>
+                      </span>
+
+                      {isCurrent ? (
+                        <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                          Aktif (Digunakan)
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleStatus(u)}
+                          disabled={isRowActionLoading}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold cursor-pointer ${
+                            u.status_aktif
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              : 'bg-gray-100 text-gray-600 border-gray-200'
+                          }`}
+                        >
+                          <span className={`w-2 h-2 rounded-full ${u.status_aktif ? 'bg-emerald-500' : 'bg-gray-400'}`} />
+                          <span>{isRowActionLoading ? 'Memproses...' : u.status_aktif ? 'Aktif' : 'Nonaktif'}</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
               <thead className="bg-[#FBF9F6] border-b border-gray-100 text-textMuted uppercase font-bold text-[10px] tracking-wider">
                 <tr>
                   <th className="px-6 py-4">Pengguna</th>
@@ -583,7 +679,8 @@ const AdminUsersPage = () => {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 

@@ -57,61 +57,55 @@ const HomePage = () => {
   );
 
   return (
-    <div className="space-y-20 pb-20">
+    <div className="space-y-12 sm:space-y-16 lg:space-y-20 pb-12 sm:pb-20">
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#F5F3F0] to-surface pt-12 pb-20 border-b border-borderMuted/30">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F5F3F0] to-surface pt-8 pb-12 sm:pt-12 sm:pb-20 border-b border-borderMuted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
 
             {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-subtle text-primary border border-primary/20 text-xs font-semibold tracking-wide">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-subtle text-primary border border-primary/20 text-[11px] sm:text-xs font-semibold tracking-wide">
                 {/* <Sparkles className="w-3.5 h-3.5" /> */}
                 <span>Koleksi Eksklusif Wisuda & Pesta 2026</span>
               </div>
 
-              <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1B1C1A] leading-[1.15]">
+              <h1 className="font-playfair text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1B1C1A] leading-[1.15]">
                 Rangkaian Buket Mewah untuk <span className="text-primary italic font-normal">Momen Terindah</span>
               </h1>
 
-              <p className="text-textMuted text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p className="text-textMuted text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 {shopProfile.deskripsi || 'Intan Buket menyediakan buket wisuda elegan, buket uang premium, dan custom bouquet spesial. Dirangkai dengan penuh cinta dan presisi seni tinggi.'}
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2 sm:pt-4">
                 <Link
                   to="/katalog"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-primary text-white font-semibold rounded-2xl hover:bg-primary-hover shadow-elevated transition-all active:scale-95 text-sm"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 bg-primary text-white font-semibold rounded-2xl hover:bg-primary-hover shadow-elevated transition-all active:scale-95 text-sm"
                 >
                   <span>Jelajahi Katalog</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                {/* <Link
-                  to="/pesanan-saya"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-gray-800 font-semibold rounded-2xl hover:bg-gray-50 border border-borderMuted/60 shadow-soft transition-all text-sm"
-                >
-                  <span>Lacak Pesanan</span>
-                </Link> */}
               </div>
 
               {/* Trust Badges */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-borderMuted/30">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-5 sm:pt-6 border-t border-borderMuted/30">
                 <div>
-                  <div className="font-playfair text-2xl font-bold text-primary">
+                  <div className="font-playfair text-xl sm:text-2xl font-bold text-primary">
                     {isLoading ? '...' : allProducts.length}
                   </div>
-                  <div className="text-xs text-textMuted">Pilihan Buket</div>
+                  <div className="text-[11px] sm:text-xs text-textMuted">Pilihan Buket</div>
                 </div>
                 <div>
-                  <div className="font-playfair text-2xl font-bold text-secondary">
+                  <div className="font-playfair text-xl sm:text-2xl font-bold text-secondary">
                     {isLoading ? '...' : categories.length}
                   </div>
-                  <div className="text-xs text-textMuted">Kategori Pilihan</div>
+                  <div className="text-[11px] sm:text-xs text-textMuted">Kategori Pilihan</div>
                 </div>
                 <div>
-                  <div className="font-playfair text-2xl font-bold text-primary">100%</div>
-                  <div className="text-xs text-textMuted">Bahan Kualitas Premium</div>
+                  <div className="font-playfair text-xl sm:text-2xl font-bold text-primary">100%</div>
+                  <div className="text-[11px] sm:text-xs text-textMuted">Kualitas Premium</div>
                 </div>
               </div>
             </div>
@@ -120,12 +114,12 @@ const HomePage = () => {
             <div className="lg:col-span-5 relative">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 {/* Decorative blob */}
-                <div className="absolute -top-6 -right-6 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-                <div className="absolute -bottom-6 -left-6 w-72 h-72 bg-secondary/10 rounded-full blur-3xl" />
+                <div className="hidden sm:block absolute -top-6 -right-6 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
+                <div className="hidden sm:block absolute -bottom-6 -left-6 w-72 h-72 bg-secondary/10 rounded-full blur-3xl" />
 
-                <div className="relative bg-white p-3 rounded-3xl shadow-elevated border border-borderMuted/40 overflow-hidden group">
+                <div className="relative bg-white p-2.5 sm:p-3 rounded-3xl shadow-elevated border border-borderMuted/40 overflow-hidden group">
                   {isLoading ? (
-                    <div className="w-full h-[400px] rounded-2xl bg-[#EDE9E4] animate-pulse" />
+                    <div className="w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-2xl bg-[#EDE9E4] animate-pulse" />
                   ) : (
                     <>
                       {heroProduct?.foto ? (
@@ -138,12 +132,12 @@ const HomePage = () => {
                               e.currentTarget.nextElementSibling.style.display = 'flex';
                             }
                           }}
-                          className="w-full h-[400px] object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
+                          className="w-full h-[280px] sm:h-[360px] lg:h-[400px] object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
                         />
                       ) : null}
                       <div
                         style={{ display: heroProduct?.foto ? 'none' : 'flex' }}
-                        className="w-full h-[400px] rounded-2xl bg-[#EDE9E4] flex-col items-center justify-center text-textMuted gap-3"
+                        className="w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-2xl bg-[#EDE9E4] flex-col items-center justify-center text-textMuted gap-3"
                       >
                         <div className="w-16 h-16 rounded-2xl bg-white/80 border border-borderMuted/40 flex items-center justify-center text-primary shadow-sm">
                           <Gift className="w-8 h-8" />
@@ -154,7 +148,7 @@ const HomePage = () => {
                       </div>
                       {/* Floating badge */}
                       {heroProduct && (
-                        <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-borderMuted/30 shadow-lg flex items-center justify-between gap-3">
+                        <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-borderMuted/30 shadow-lg flex items-center justify-between gap-3">
                           <div className="min-w-0">
                             <p className="text-xs text-textMuted font-medium truncate">
                               {heroProduct.nama_kategori || 'Produk Pilihan'}
@@ -186,8 +180,8 @@ const HomePage = () => {
 
       {/* 2. Keunggulan / Value Proposition */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white p-6 rounded-2xl border border-borderMuted/30 shadow-soft hover:shadow-elevated transition-all flex items-start gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-borderMuted/30 shadow-soft hover:shadow-elevated transition-all flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-primary-subtle text-primary flex items-center justify-center shrink-0">
               <Gift className="w-6 h-6" />
             </div>
@@ -231,10 +225,10 @@ const HomePage = () => {
 
       {/* 3. Kategori Pilihan */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-primary">Pilihan Koleksi</span>
-            <h2 className="font-playfair text-3xl font-bold text-gray-900 mt-1">Kategori Buket Terpopuler</h2>
+            <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900 mt-1">Kategori Buket Terpopuler</h2>
           </div>
           <Link
             to="/katalog"
@@ -245,7 +239,7 @@ const HomePage = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {isLoading
             ? Array.from({ length: 5 }).map((_, i) => (
                 <div
@@ -278,22 +272,22 @@ const HomePage = () => {
 
       {/* 4. Produk Unggulan */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-primary">Paling Diminati</span>
-            <h2 className="font-playfair text-3xl font-bold text-gray-900 mt-1">Produk Unggulan Kami</h2>
-            <p className="text-sm text-textMuted mt-1">Pilihan favorit wisudawan dan perayaan momen spesial</p>
+            <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900 mt-1">Produk Unggulan Kami</h2>
+            <p className="text-xs sm:text-sm text-textMuted mt-1">Pilihan favorit wisudawan dan perayaan momen spesial</p>
           </div>
           <Link
             to="/katalog"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-borderMuted/60 text-xs font-semibold rounded-xl text-gray-800 hover:border-primary hover:text-primary transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-borderMuted/60 text-xs font-semibold rounded-xl text-gray-800 hover:border-primary hover:text-primary transition-all shadow-sm self-start sm:self-auto"
           >
             <span>Lihat Semua Katalog</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {isLoading
             ? Array.from({ length: 4 }).map((_, i) => (
                 <div
@@ -316,33 +310,33 @@ const HomePage = () => {
 
       {/* 5. Custom Bouquet Banner CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden bg-primary text-white rounded-3xl p-8 sm:p-12 shadow-elevated">
+        <div className="relative overflow-hidden bg-primary text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-elevated">
           {/* Subtle background circle decoration */}
           <div className="absolute top-0 right-0 -mt-12 -mr-12 w-80 h-80 bg-white/10 rounded-full blur-2xl" />
 
           <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="inline-block bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+            <span className="inline-block bg-white/20 text-white text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
               Layanan Spesial Custom
             </span>
-            <h2 className="font-playfair text-3xl sm:text-4xl font-bold leading-tight">
+            <h2 className="font-playfair text-2xl sm:text-4xl font-bold leading-tight">
               Punya Konsep Buket Impian Sendiri?
             </h2>
-            <p className="text-white/80 text-sm sm:text-base leading-relaxed">
+            <p className="text-white/80 text-xs sm:text-base leading-relaxed">
               Konsultasikan buket custom sesuai tema warna, kombinasi bunga, uang, snack, atau kado unik Anda langsung dengan florist kami melalui WhatsApp.
             </p>
-            <div className="pt-2 flex flex-wrap gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <a
                 href={`https://wa.me/${waNumber}?text=${waMessage}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-bold text-sm rounded-xl hover:bg-gray-100 shadow-md transition-all active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-primary font-bold text-sm rounded-xl hover:bg-gray-100 shadow-md transition-all active:scale-95"
               >
                 <span>Chat Florist via WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <Link
                 to={customCategory ? `/katalog?kategori=${customCategory.id_kategori}` : '/katalog'}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary-hover text-white font-semibold text-sm rounded-xl border border-white/30 hover:bg-white/10 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-hover text-white font-semibold text-sm rounded-xl border border-white/30 hover:bg-white/10 transition-colors"
               >
                 <span>Lihat Contoh Custom</span>
               </Link>

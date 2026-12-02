@@ -62,6 +62,10 @@ class AuthController extends Controller
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
+        ], [
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
         // 1. Cek Admin / Superadmin di tabel `users`
@@ -96,8 +100,14 @@ class AuthController extends Controller
             ]);
         }
 
+        if (! $admin && ! $pelanggan) {
+            throw ValidationException::withMessages([
+                'email' => ['Gagal login, akun tidak ditemukan atau belum terdaftar.'],
+            ]);
+        }
+
         throw ValidationException::withMessages([
-            'email' => ['Email atau password yang Anda masukkan salah.'],
+            'password' => ['Gagal login, kata sandi yang Anda masukkan salah.'],
         ]);
     }
 

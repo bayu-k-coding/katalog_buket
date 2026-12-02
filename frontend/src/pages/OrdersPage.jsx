@@ -115,7 +115,7 @@ const OrdersPage = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Action Notice */}
       {actionNotice && (
         <div
@@ -160,7 +160,7 @@ const OrdersPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">Pesanan Saya</h1>
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">Pesanan Saya</h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
             Pantau status perakitan, konfirmasi pembayaran, dan pengiriman pesanan buket Anda
           </p>
@@ -168,7 +168,7 @@ const OrdersPage = () => {
 
         <Link
           to="/katalog"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-primary-hover shadow-sm transition-all self-start sm:self-auto"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-primary-hover shadow-sm transition-all"
         >
           <span>Pesan Buket Lain</span>
         </Link>
@@ -246,14 +246,14 @@ const OrdersPage = () => {
                 {/* Items preview */}
                 <div className="space-y-2.5 py-1">
                   {order.items?.map((item, idx) => (
-                    <div key={idx} className="flex justify-between items-center text-xs">
-                      <div className="flex items-center gap-2">
-                        <span className="text-gray-900 font-semibold">
+                    <div key={idx} className="flex justify-between items-start sm:items-center gap-3 text-xs">
+                      <div className="flex items-start sm:items-center gap-1.5 min-w-0 flex-1">
+                        <span className="text-gray-900 font-semibold truncate">
                           {item.product?.nama_produk || item.nama_produk || 'Buket Eksklusif'}
                         </span>
-                        <span className="text-textMuted">× {item.jumlah}</span>
+                        <span className="text-textMuted shrink-0">× {item.jumlah}</span>
                       </div>
-                      <span className="font-bold text-gray-900">
+                      <span className="font-bold text-gray-900 shrink-0">
                         {formatRupiah(item.subtotal || (item.harga_satuan * item.jumlah))}
                       </span>
                     </div>
@@ -285,11 +285,11 @@ const OrdersPage = () => {
                   </div>
 
                   {/* Action buttons */}
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
                     {canPayOnline && (
                       <Link
                         to={`/pembayaran/${order.id_pesanan}`}
-                        className="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-hover shadow-sm transition-all flex items-center gap-1.5"
+                        className="px-4 py-2.5 sm:py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-hover shadow-sm transition-all flex items-center justify-center gap-1.5"
                       >
                         <CreditCard className="w-4 h-4" />
                         <span>Bayar Sekarang</span>
@@ -297,14 +297,14 @@ const OrdersPage = () => {
                     )}
 
                     {isCod && !isCancelled && order.status_pembayaran !== 'lunas' && (
-                      <span className="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5">
+                      <span className="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl font-medium flex items-center justify-center gap-1.5">
                         <Truck className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Bayar Tunai saat Terima (COD)</span>
                       </span>
                     )}
 
                     {order.status_pembayaran === 'lunas' && (
-                      <span className="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5">
+                      <span className="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl font-semibold flex items-center justify-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         <span>Pembayaran Lunas</span>
                       </span>
@@ -315,7 +315,7 @@ const OrdersPage = () => {
                         type="button"
                         disabled={cancellingId === order.id_pesanan}
                         onClick={() => handleCancelOrder(order)}
-                        className="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-3.5 py-2.5 sm:py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
                         {cancellingId === order.id_pesanan ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />

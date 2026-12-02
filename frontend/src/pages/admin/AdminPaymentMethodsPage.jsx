@@ -168,7 +168,7 @@ const AdminPaymentMethodsPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">
             Metode Pembayaran
           </h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
@@ -217,7 +217,7 @@ const AdminPaymentMethodsPage = () => {
             return (
               <div
                 key={method.id_metode}
-                className={`bg-white rounded-3xl border shadow-soft p-6 space-y-5 transition-all relative overflow-hidden ${
+                className={`bg-white rounded-3xl border shadow-soft p-4 sm:p-6 space-y-4 sm:space-y-5 transition-all relative overflow-hidden ${
                   method.status_aktif ? 'border-borderMuted/40 hover:border-primary/40' : 'border-gray-200 opacity-60 bg-gray-50'
                 }`}
               >
@@ -261,15 +261,15 @@ const AdminPaymentMethodsPage = () => {
                 <div className="bg-[#FBF9F6] p-4 rounded-2xl border border-borderMuted/30 space-y-2 text-xs">
                   {isQris ? (
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center">
+                      <div className="flex flex-wrap justify-between items-center gap-1">
                         <span className="text-textMuted">Merchant QRIS:</span>
                         <strong className="text-gray-900">{method.atas_nama || 'Intan Buket Madiun'}</strong>
                       </div>
-                      <div className="flex justify-between items-center">
+                      <div className="flex flex-wrap justify-between items-center gap-1">
                         <span className="text-textMuted">NMID / ID Toko:</span>
                         <span className="font-mono font-bold text-gray-900">{method.nomor_rekening || 'ID1029384756'}</span>
                       </div>
-                      <div className="flex items-center justify-between pt-1 border-t border-gray-200/60">
+                      <div className="flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-gray-200/60">
                         <span className="text-textMuted">Gambar Barcode:</span>
                         {method.qr_image ? (
                           <span className="text-emerald-700 font-semibold flex items-center gap-1">
@@ -287,11 +287,11 @@ const AdminPaymentMethodsPage = () => {
                     </div>
                   ) : (
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center">
+                      <div className="flex flex-wrap justify-between items-center gap-1">
                         <span className="text-textMuted">Nomor Rekening:</span>
                         <span className="font-mono font-bold text-gray-900 text-sm">{method.nomor_rekening || '-'}</span>
                       </div>
-                      <div className="flex justify-between items-center">
+                      <div className="flex flex-wrap justify-between items-center gap-1">
                         <span className="text-textMuted">Atas Nama Rekening:</span>
                         <strong className="text-gray-900">{method.atas_nama || '-'}</strong>
                       </div>

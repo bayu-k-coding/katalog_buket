@@ -89,24 +89,24 @@ const CatalogPage = () => {
   }, [products, selectedCategory, searchTerm, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header title */}
       <div>
         <div className="flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-widest mb-1">
           {/* <Sparkles className="w-3.5 h-3.5" /> */}
           <span>Katalog Intan Buket</span>
         </div>
-        <h1 className="font-playfair text-3xl sm:text-4xl font-bold text-gray-900">
+        <h1 className="font-playfair text-2xl sm:text-4xl font-bold text-gray-900">
           Koleksi Buket Spesial
         </h1>
-        <p className="text-textMuted text-sm mt-1 max-w-xl">
+        <p className="text-textMuted text-xs sm:text-sm mt-1 max-w-xl">
           Pilih dan sesuaikan buket impian Anda. Temukan berbagai desain buket bunga, buket uang, dan kado estetik.
         </p>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-5 rounded-2xl border border-borderMuted/40 shadow-soft space-y-4">
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-borderMuted/40 shadow-soft space-y-3.5 sm:space-y-4">
+        <div className="flex flex-col md:flex-row gap-3 sm:gap-4 items-stretch md:items-center justify-between">
 
           {/* Search Input */}
           <div className="relative w-full md:w-96">
@@ -116,12 +116,12 @@ const CatalogPage = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari buket wisuda, mawar, snack..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-borderMuted/60 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-borderMuted/60 text-xs sm:text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
             />
           </div>
 
           {/* Sort selector */}
-          <div className="flex items-center gap-3 w-full md:w-auto justify-end">
+          <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
             <span className="text-xs text-textMuted font-medium shrink-0 flex items-center gap-1">
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Urutkan:</span>
@@ -129,7 +129,7 @@ const CatalogPage = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#FBF9F6] border border-borderMuted/60 rounded-xl px-3 py-2 text-xs font-semibold text-gray-800 focus:outline-none focus:border-primary"
+              className="flex-1 md:flex-none bg-[#FBF9F6] border border-borderMuted/60 rounded-xl px-3 py-2 text-xs font-semibold text-gray-800 focus:outline-none focus:border-primary cursor-pointer"
             >
               <option value="popular">Paling Populer</option>
               <option value="price-asc">Harga Terendah</option>
@@ -178,15 +178,15 @@ const CatalogPage = () => {
 
       {/* Product Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
               className="bg-white rounded-2xl border border-borderMuted/40 overflow-hidden animate-pulse"
             >
               <div className="aspect-[4/3] bg-[#EDE9E4]" />
-              <div className="p-5 space-y-3">
-                <div className="h-3 w-20 rounded bg-[#EDE9E4]" />
+              <div className="p-3 sm:p-5 space-y-2.5 sm:space-y-3">
+                <div className="h-3 w-16 sm:w-20 rounded bg-[#EDE9E4]" />
                 <div className="h-4 w-3/4 rounded bg-[#EDE9E4]" />
                 <div className="h-5 w-1/2 rounded bg-[#EDE9E4]" />
               </div>
@@ -194,7 +194,7 @@ const CatalogPage = () => {
           ))}
         </div>
       ) : filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id_produk} product={product} />
           ))}

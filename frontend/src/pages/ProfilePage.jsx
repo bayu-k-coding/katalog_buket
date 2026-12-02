@@ -18,7 +18,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
 
-const ProfilePage = () => {
+const ProfilePage = ({ isBackoffice = false }) => {
   const { user, updateUser, isAuthenticated, isInitializing } = useAuth();
   const navigate = useNavigate();
 
@@ -192,7 +192,7 @@ const ProfilePage = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 animate-fadeIn py-2 sm:py-4">
+    <div className={`max-w-3xl mx-auto space-y-6 animate-fadeIn ${isBackoffice ? 'py-2 sm:py-4' : 'px-4 sm:px-6 lg:px-8 py-6 sm:py-10'}`}>
       {/* Page Title */}
       <div>
         <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
@@ -240,7 +240,7 @@ const ProfilePage = () => {
       </div>
 
       {/* Form Data Diri Card */}
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-borderMuted/40 shadow-soft">
+      <div className="bg-white p-5 sm:p-8 rounded-2xl border border-borderMuted/40 shadow-soft">
         <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-100">
           <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
             <User className="w-4.5 h-4.5" />

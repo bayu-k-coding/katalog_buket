@@ -59,18 +59,18 @@ const ProductDetailPage = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs text-textMuted">
+      <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-textMuted">
         <Link to="/" className="hover:text-primary">Beranda</Link>
         <span>/</span>
         <Link to="/katalog" className="hover:text-primary">Katalog</Link>
         <span>/</span>
-        <span className="text-gray-900 font-semibold truncate max-w-xs">{product.nama_produk}</span>
+        <span className="text-gray-900 font-semibold truncate max-w-[200px] sm:max-w-xs">{product.nama_produk}</span>
       </nav>
 
       {/* Main Detail Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-white p-6 sm:p-10 rounded-3xl border border-borderMuted/40 shadow-soft">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 bg-white p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-borderMuted/40 shadow-soft">
 
         {/* Left: Product Image Box */}
         <div className="lg:col-span-6 space-y-4">
@@ -147,7 +147,7 @@ const ProductDetailPage = () => {
             </h1>
 
             {/* Price & Stock Badge */}
-            <div className="p-4 bg-[#FBF9F6] rounded-2xl border border-borderMuted/30 flex items-center justify-between">
+            <div className="p-4 bg-[#FBF9F6] rounded-2xl border border-borderMuted/30 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-[10px] text-textMuted uppercase tracking-wider block font-semibold">Harga Spesial</span>
                 <span className="font-sans font-bold text-2xl sm:text-3xl text-primary">
@@ -194,7 +194,7 @@ const ProductDetailPage = () => {
           {/* Quantity & CTA Buttons */}
           <div className="space-y-4 pt-4 border-t border-gray-100">
             {/* Quantity Selector */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-4">
               <span className="text-xs font-semibold text-gray-700">Jumlah:</span>
               <div className="flex items-center border border-borderMuted/60 rounded-xl bg-[#F5F3F0]">
                 <button

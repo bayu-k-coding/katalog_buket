@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -42,6 +42,16 @@ const AdminOrdersPage = () => {
   const [isUpdating, setIsUpdating] = useState(false);
   const [successNotice, setSuccessNotice] = useState('');
   const [zoomProofUrl, setZoomProofUrl] = useState(null);
+  const detailPanelRef = useRef(null);
+
+  const handleSelectOrder = (order) => {
+    setSelectedOrder(order);
+    if (window.innerWidth < 1024) {
+      setTimeout(() => {
+        detailPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  };
 
   const fetchOrders = async () => {
     setIsLoading(true);
@@ -285,9 +295,9 @@ const AdminOrdersPage = () => {
   return (
     <div className="space-y-6">
       {/* Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">
             Pesanan Masuk
           </h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
@@ -295,24 +305,24 @@ const AdminOrdersPage = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0 max-w-full">
           {/* Refresh Button */}
           <button
             type="button"
             onClick={fetchOrders}
-            className="p-2 rounded-xl bg-white border border-borderMuted/40 text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors shadow-xs"
+            className="p-2.5 sm:p-2 rounded-xl bg-white border border-borderMuted/40 text-gray-600 hover:text-primary hover:bg-gray-50 transition-colors shadow-xs shrink-0 cursor-pointer"
             title="Muat Ulang Pesanan"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto bg-white p-1 rounded-2xl border border-borderMuted/30">
+          <div className="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-white p-1 rounded-2xl border border-borderMuted/30">
             {['all', 'baru', 'diproses', 'dikirim', 'selesai', 'dibatalkan'].map((st) => (
               <button
                 key={st}
                 onClick={() => setFilterStatus(st)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   filterStatus === st
                     ? 'bg-primary text-white shadow-sm'
                     : 'text-gray-600 hover:bg-gray-100'
@@ -369,76 +379,131 @@ const AdminOrdersPage = () => {
               Tidak ada pesanan dengan filter status ini.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-[#FBF9F6] border-b border-gray-100 text-textMuted uppercase font-bold text-[10px] tracking-wider">
-                  <tr>
-                    <th className="px-5 py-4">Kode & Tanggal</th>
-                    <th className="px-5 py-4">Penerima</th>
-                    <th className="px-5 py-4">Total & Metode</th>
-                    <th className="px-5 py-4">Status</th>
-                    <th className="px-5 py-4 text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  {filteredOrders.map((order) => {
-                    const isSelected = selectedOrder?.id_pesanan === order.id_pesanan;
-                    const badge = statusBadgeStyles[order.status_pesanan] || statusBadgeStyles.baru;
-                    const payBadge = paymentStatusStyles[order.status_pembayaran] || paymentStatusStyles.belum_bayar;
+            <>
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-gray-100">
+                {filteredOrders.map((order) => {
+                  const isSelected = selectedOrder?.id_pesanan === order.id_pesanan;
+                  const badge = statusBadgeStyles[order.status_pesanan] || statusBadgeStyles.baru;
+                  const payBadge = paymentStatusStyles[order.status_pembayaran] || paymentStatusStyles.belum_bayar;
 
-                    return (
-                      <tr
-                        key={order.id_pesanan}
-                        onClick={() => setSelectedOrder(order)}
-                        className={`cursor-pointer transition-colors ${
-                          isSelected ? 'bg-primary-subtle/40' : 'hover:bg-gray-50'
-                        }`}
-                      >
-                        <td className="px-5 py-4">
-                          <span className="font-mono font-bold text-gray-900 block">
+                  return (
+                    <div
+                      key={order.id_pesanan}
+                      onClick={() => handleSelectOrder(order)}
+                      className={`p-4 space-y-2.5 cursor-pointer transition-colors ${
+                        isSelected ? 'bg-primary-subtle/40 border-l-4 border-primary' : 'hover:bg-gray-50'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="font-mono font-bold text-xs text-gray-900 block">
                             {order.kode_pesanan || `#${order.id_pesanan}`}
                           </span>
                           <span className="text-[11px] text-textMuted">
                             {order.tanggal_pesanan ? new Date(order.tanggal_pesanan).toLocaleDateString('id-ID') : '-'}
                           </span>
-                        </td>
-                        <td className="px-5 py-4">
-                          <span className="font-semibold text-gray-800 block">{order.nama_penerima}</span>
-                          <span className="text-[11px] text-textMuted">{order.telp_penerima}</span>
-                        </td>
-                        <td className="px-5 py-4">
-                          <span className="font-bold text-primary block">{formatRupiah(order.total_harga)}</span>
-                          <span className="text-[10px] text-textMuted block font-medium">
-                            {order.motode_pembayaran || order.metode_pembayaran || 'Transfer'}
-                          </span>
-                        </td>
-                        <td className="px-5 py-4">
-                          <div className="space-y-1">
-                            <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badge.bg}`}>
-                              {badge.label}
+                        </div>
+                        <span className="font-bold text-sm text-primary shrink-0">
+                          {formatRupiah(order.total_harga)}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <div className="min-w-0">
+                          <span className="font-semibold text-gray-800 block truncate">{order.nama_penerima}</span>
+                          <span className="text-[11px] text-textMuted block">{order.motode_pembayaran || order.metode_pembayaran || 'Transfer'}</span>
+                        </div>
+                        <span className="text-[11px] text-primary font-bold shrink-0">
+                          Lihat Detail &rarr;
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badge.bg}`}>
+                          {badge.label}
+                        </span>
+                        <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${payBadge.bg}`}>
+                          {payBadge.label}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#FBF9F6] border-b border-gray-100 text-textMuted uppercase font-bold text-[10px] tracking-wider">
+                    <tr>
+                      <th className="px-5 py-4">Kode & Tanggal</th>
+                      <th className="px-5 py-4">Penerima</th>
+                      <th className="px-5 py-4">Total & Metode</th>
+                      <th className="px-5 py-4">Status</th>
+                      <th className="px-5 py-4 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {filteredOrders.map((order) => {
+                      const isSelected = selectedOrder?.id_pesanan === order.id_pesanan;
+                      const badge = statusBadgeStyles[order.status_pesanan] || statusBadgeStyles.baru;
+                      const payBadge = paymentStatusStyles[order.status_pembayaran] || paymentStatusStyles.belum_bayar;
+
+                      return (
+                        <tr
+                          key={order.id_pesanan}
+                          onClick={() => handleSelectOrder(order)}
+                          className={`cursor-pointer transition-colors ${
+                            isSelected ? 'bg-primary-subtle/40' : 'hover:bg-gray-50'
+                          }`}
+                        >
+                          <td className="px-5 py-4">
+                            <span className="font-mono font-bold text-gray-900 block">
+                              {order.kode_pesanan || `#${order.id_pesanan}`}
                             </span>
-                            <span className={`block px-2 py-0.5 rounded-full text-[10px] font-semibold border w-fit ${payBadge.bg}`}>
-                              {payBadge.label}
+                            <span className="text-[11px] text-textMuted">
+                              {order.tanggal_pesanan ? new Date(order.tanggal_pesanan).toLocaleDateString('id-ID') : '-'}
                             </span>
-                          </div>
-                        </td>
-                        <td className="px-5 py-4 text-right">
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedOrder(order);
-                            }}
-                            className="px-2.5 py-1 text-primary hover:bg-primary-subtle rounded-lg text-xs font-semibold"
-                          >
-                            Detail
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                          </td>
+                          <td className="px-5 py-4">
+                            <span className="font-semibold text-gray-800 block">{order.nama_penerima}</span>
+                            <span className="text-[11px] text-textMuted">{order.telp_penerima}</span>
+                          </td>
+                          <td className="px-5 py-4">
+                            <span className="font-bold text-primary block">{formatRupiah(order.total_harga)}</span>
+                            <span className="text-[10px] text-textMuted block font-medium">
+                              {order.motode_pembayaran || order.metode_pembayaran || 'Transfer'}
+                            </span>
+                          </td>
+                          <td className="px-5 py-4">
+                            <div className="space-y-1">
+                              <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badge.bg}`}>
+                                {badge.label}
+                              </span>
+                              <span className={`block px-2 py-0.5 rounded-full text-[10px] font-semibold border w-fit ${payBadge.bg}`}>
+                                {payBadge.label}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="px-5 py-4 text-right">
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleSelectOrder(order);
+                              }}
+                              className="px-2.5 py-1 text-primary hover:bg-primary-subtle rounded-lg text-xs font-semibold cursor-pointer"
+                            >
+                              Detail
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
 
@@ -455,8 +520,8 @@ const AdminOrdersPage = () => {
           })();
 
           return (
-          <div className="lg:col-span-5 bg-white p-6 rounded-3xl border border-borderMuted/30 shadow-soft space-y-6 sticky top-8">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div ref={detailPanelRef} className="lg:col-span-5 bg-white p-4 sm:p-6 rounded-3xl border border-borderMuted/30 shadow-soft space-y-5 sm:space-y-6 lg:sticky lg:top-8 scroll-mt-20">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-gray-100 pb-3">
               <div>
                 <h3 className="font-playfair font-bold text-lg text-gray-900">
                   Detail {selectedOrder.kode_pesanan || `#${selectedOrder.id_pesanan}`}

@@ -43,6 +43,24 @@ export const AuthProvider = ({ children }) => {
     verifySession();
   }, []);
 
+  const extractAuthError = (error, fallbackMessage) => {
+    const status = error.response?.status;
+    if (!error.response) {
+      return 'Gagal terhubung ke server. Silakan periksa koneksi atau coba lagi.';
+    }
+    if (status >= 500) {
+      return 'Terjadi gangguan pada server. Silakan coba beberapa saat lagi.';
+    }
+    if (error.response?.data?.errors) {
+      const firstKey = Object.keys(error.response.data.errors)[0];
+      return error.response.data.errors[firstKey][0];
+    }
+    if (error.response?.data?.message && !String(error.response.data.message).includes('SQLSTATE')) {
+      return error.response.data.message;
+    }
+    return fallbackMessage;
+  };
+
   /**
    * Login pengguna via API Laravel Sanctum
    */
@@ -59,16 +77,10 @@ export const AuthProvider = ({ children }) => {
       return { success: true, user: data.user, message: data.message };
     } catch (error) {
       setIsLoading(false);
-      let errorMsg = 'Email atau password yang Anda masukkan salah.';
-      if (error.response?.data?.message) {
-        errorMsg = error.response.data.message;
-      } else if (error.response?.data?.errors) {
-        const firstKey = Object.keys(error.response.data.errors)[0];
-        errorMsg = error.response.data.errors[firstKey][0];
-      } else if (error.message) {
-        errorMsg = error.message;
-      }
-      return { success: false, error: errorMsg };
+      return {
+        success: false,
+        error: extractAuthError(error, 'Gagal login, email atau kata sandi salah.'),
+      };
     }
   };
 
@@ -87,14 +99,10 @@ export const AuthProvider = ({ children }) => {
       return { success: true, user: data.user, message: data.message };
     } catch (error) {
       setIsLoading(false);
-      let errorMsg = 'Pendaftaran akun gagal. Silakan periksa kembali data Anda.';
-      if (error.response?.data?.errors) {
-        const firstKey = Object.keys(error.response.data.errors)[0];
-        errorMsg = error.response.data.errors[firstKey][0];
-      } else if (error.response?.data?.message) {
-        errorMsg = error.response.data.message;
-      }
-      return { success: false, error: errorMsg };
+      return {
+        success: false,
+        error: extractAuthError(error, 'Pendaftaran akun gagal. Silakan periksa kembali data Anda.'),
+      };
     }
   };
 

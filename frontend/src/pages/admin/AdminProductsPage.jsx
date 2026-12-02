@@ -410,7 +410,7 @@ const AdminProductsPage = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">
             Katalog Produk Buket
           </h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
@@ -431,7 +431,7 @@ const AdminProductsPage = () => {
 
           <button
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-hover shadow-sm transition-all active:scale-95 cursor-pointer"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-hover shadow-sm transition-all active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Produk Buket</span>
@@ -465,8 +465,8 @@ const AdminProductsPage = () => {
       )}
 
       {/* Summary Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-borderMuted/30 shadow-soft">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-borderMuted/30 shadow-soft">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-textMuted">Total Produk</span>
             <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
@@ -516,9 +516,9 @@ const AdminProductsPage = () => {
       </div>
 
       {/* Toolbar: Search, Filters & Sorting */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-borderMuted/30 shadow-soft flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-borderMuted/30 shadow-soft flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
         {/* Search Bar */}
-        <div className="relative flex-1 min-w-[240px]">
+        <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -538,12 +538,12 @@ const AdminProductsPage = () => {
         </div>
 
         {/* Filter & Sorting Controls */}
-        <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto">
           {/* Category Filter */}
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-borderMuted/60 text-xs focus:outline-none focus:border-primary bg-white text-gray-700 cursor-pointer"
+            className="w-full px-3 py-2.5 rounded-xl border border-borderMuted/60 text-xs focus:outline-none focus:border-primary bg-white text-gray-700 cursor-pointer"
           >
             <option value="all">Semua Kategori</option>
             {categories.map((cat) => (
@@ -557,18 +557,18 @@ const AdminProductsPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-borderMuted/60 text-xs focus:outline-none focus:border-primary bg-white text-gray-700 cursor-pointer"
+            className="w-full px-3 py-2.5 rounded-xl border border-borderMuted/60 text-xs focus:outline-none focus:border-primary bg-white text-gray-700 cursor-pointer"
           >
             <option value="all">Semua Status</option>
-            <option value="available">Tersedia & Tampil</option>
-            <option value="hidden">Sembunyi / Tidak Tersedia</option>
+            <option value="available">Tersedia &amp; Tampil</option>
+            <option value="hidden">Sembunyi / Habis</option>
           </select>
 
           {/* Sort Selector */}
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-3 py-2.5 rounded-xl border border-borderMuted/60 text-xs focus:outline-none focus:border-primary bg-white text-gray-700 cursor-pointer"
+            className="w-full px-3 py-2.5 rounded-xl border border-borderMuted/60 text-xs focus:outline-none focus:border-primary bg-white text-gray-700 cursor-pointer"
           >
             <option value="latest">Terbaru</option>
             <option value="price_asc">Harga Terendah</option>
@@ -612,8 +612,103 @@ const AdminProductsPage = () => {
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <>
+            {/* Mobile Card List View */}
+            <div className="md:hidden divide-y divide-gray-100">
+              {filteredProducts.map((product) => (
+                <div key={product.id_produk} className="p-4 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <div
+                      onClick={() => setDetailProduct(product)}
+                      className="w-16 h-16 rounded-xl bg-[#EDE9E4] border border-borderMuted/40 overflow-hidden flex items-center justify-center shrink-0 cursor-pointer"
+                    >
+                      {product.foto ? (
+                        <img
+                          src={product.foto}
+                          alt={product.nama_produk}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                            if (e.currentTarget.nextElementSibling) {
+                              e.currentTarget.nextElementSibling.style.display = 'flex';
+                            }
+                          }}
+                        />
+                      ) : null}
+                      <div
+                        style={{ display: product.foto ? 'none' : 'flex' }}
+                        className="w-full h-full flex-col items-center justify-center text-textMuted bg-[#EDE9E4]"
+                      >
+                        <ImageIcon className="w-5 h-5 text-gray-400" />
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <p
+                        onClick={() => setDetailProduct(product)}
+                        className="font-semibold text-sm text-gray-900 line-clamp-2 cursor-pointer"
+                      >
+                        {product.nama_produk}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-700 border border-gray-200">
+                          {product.nama_kategori || 'Umum'}
+                        </span>
+                        <span className="font-bold text-primary text-xs">
+                          {formatRupiah(product.harga)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleStatus(product)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider cursor-pointer ${
+                        product.status_tersedia
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-rose-50 text-rose-700 border border-rose-200'
+                      }`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${product.status_tersedia ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                      <span>{product.status_tersedia ? 'Tersedia' : 'Tidak Tersedia'}</span>
+                    </button>
+
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setDetailProduct(product)}
+                        className="p-2 text-gray-500 hover:text-primary hover:bg-primary-subtle rounded-xl transition-colors cursor-pointer"
+                        title="Lihat Detail"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenEdit(product)}
+                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-xl transition-colors cursor-pointer"
+                        title="Ubah"
+                      >
+                        <Edit className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteConfirmProduct(product)}
+                        className="p-2 text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
+                        title="Hapus"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
               <thead className="bg-[#FBF9F6] border-b border-gray-100 text-textMuted uppercase font-bold text-[10px] tracking-wider">
                 <tr>
                   <th className="px-5 py-4 w-16">Foto</th>
@@ -737,7 +832,8 @@ const AdminProductsPage = () => {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
 
         {/* Footer info table */}

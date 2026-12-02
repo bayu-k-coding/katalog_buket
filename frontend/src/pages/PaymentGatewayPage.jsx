@@ -314,7 +314,7 @@ const PaymentGatewayPage = () => {
   const isLunas = order?.status_pembayaran === 'lunas';
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-5 sm:space-y-6">
       
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FBF9F6] border border-borderMuted/40 p-4 sm:p-5 rounded-2xl shadow-xs">
@@ -418,17 +418,17 @@ const PaymentGatewayPage = () => {
             </div>
           ) : (
             /* 2. UNPAID / READY TO PAY STATE */
-            <div className="bg-white rounded-3xl border border-borderMuted/40 shadow-soft p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-3xl border border-borderMuted/40 shadow-soft p-4 sm:p-8 space-y-5 sm:space-y-6">
               
               {/* Total Tagihan Card */}
-              <div className="bg-gradient-to-r from-primary to-[#701524] text-white p-5 rounded-2xl shadow-soft space-y-2">
-                <div className="flex items-center justify-between text-xs text-white/80">
+              <div className="bg-gradient-to-r from-primary to-[#701524] text-white p-4 sm:p-5 rounded-2xl shadow-soft space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white/80">
                   <span>Total Tagihan Pembayaran</span>
                   <span className="font-mono text-[11px] bg-white/20 px-2 py-0.5 rounded">
                     {order?.kode_pesanan || `#${orderId}`}
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="font-playfair font-bold text-2xl sm:text-3xl tracking-tight">
                     {formatRupiah(order?.total_harga)}
                   </div>
@@ -479,7 +479,7 @@ const PaymentGatewayPage = () => {
                 </div>
               ) : (
                 /* JIKA ONLINE: POP-UP MIDTRANS SNAP OTOMATIS */
-                <div className="border border-borderMuted/60 rounded-3xl p-6 bg-[#FBF9F6] space-y-5">
+                <div className="border border-borderMuted/60 rounded-2xl sm:rounded-3xl p-4 sm:p-6 bg-[#FBF9F6] space-y-4 sm:space-y-5">
                   <div className="flex items-center gap-3 border-b border-borderMuted/30 pb-4">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
                       <CreditCard className="w-5 h-5" />

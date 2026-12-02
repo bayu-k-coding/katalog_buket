@@ -157,10 +157,10 @@ const CheckoutPage = () => {
   const isOnline = formData.payment_type === 'online';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header */}
       <div>
-        <h1 className="font-playfair text-3xl font-bold text-gray-900">Checkout Pesanan</h1>
+        <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">Checkout Pesanan</h1>
         <p className="text-textMuted text-xs sm:text-sm mt-1">
           Lengkapi data pengiriman dan pilih opsi pembayaran untuk memproses rangkaian buket Anda
         </p>
@@ -173,14 +173,14 @@ const CheckoutPage = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
         {/* Left Form: Data Pengiriman & Metode Pembayaran */}
         <div className="lg:col-span-7 space-y-6">
 
           {/* Form Card 1: Data Penerima */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div className="bg-white p-5 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
               <h3 className="font-playfair font-bold text-lg text-gray-900">
                 1. Data Penerima & Alamat Pengiriman
               </h3>
@@ -254,7 +254,7 @@ const CheckoutPage = () => {
           </div>
 
           {/* Form Card 2: 2 Pilihan Pembayaran Bersih (Bayar Online / COD) */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-5">
+          <div className="bg-white p-5 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-5">
             <div className="border-b border-gray-100 pb-3">
               <h3 className="font-playfair font-bold text-lg text-gray-900">
                 2. Pilih Metode Pembayaran
@@ -339,7 +339,7 @@ const CheckoutPage = () => {
         </div>
 
         {/* Right Summary Panel */}
-        <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-6 sticky top-28">
+        <div className="lg:col-span-5 bg-white p-5 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-6 lg:sticky lg:top-28">
           <h3 className="font-playfair font-bold text-lg text-gray-900 border-b border-gray-100 pb-3">
             Ringkasan Pesanan
           </h3>

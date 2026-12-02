@@ -12,7 +12,9 @@ class DashboardController extends Controller
     public function stats()
     {
         $totalRevenue = Order::where('status_pembayaran', 'lunas')->sum('total_harga');
-        $pendingOrders = Order::where('status_pesanan', 'baru')->count();
+        $pendingOrders = Order::whereIn('status_pesanan', ['baru', 'diproses'])
+            ->orWhere('status_pembayaran', 'menunggu_verifikasi')
+            ->count();
         $totalProducts = Product::count();
         $unavailableProducts = Product::where('status_tersedia', false)->count();
         $totalCustomers = Pelanggan::count();

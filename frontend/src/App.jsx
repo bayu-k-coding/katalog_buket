@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
@@ -45,10 +46,16 @@ const StorefrontLayout = () => {
 
 // Admin Backoffice Layout Wrapper
 const AdminLayout = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
-    <div className="min-h-screen flex bg-[#FBF9F6] text-[#1B1C1A]">
-      <AdminSidebar />
-      <main className="flex-1 p-6 sm:p-10 overflow-y-auto max-h-screen">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#FBF9F6] text-[#1B1C1A]">
+      <AdminSidebar
+        isOpen={sidebarOpen}
+        onOpen={() => setSidebarOpen(true)}
+        onClose={() => setSidebarOpen(false)}
+      />
+      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 lg:overflow-y-auto lg:max-h-screen">
         <Outlet />
       </main>
     </div>

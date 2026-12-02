@@ -21,9 +21,9 @@ const Footer = () => {
   const waNumber = cleanPhone.startsWith('0') ? '62' + cleanPhone.slice(1) : cleanPhone;
 
   return (
-    <footer id="tentang" className="bg-[#1B1C1A] text-white pt-16 pb-8 border-t border-[#30312F]">
+    <footer id="tentang" className="bg-[#1B1C1A] text-white pt-12 sm:pt-16 pb-8 border-t border-[#30312F]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-10 sm:mb-12">
 
           {/* Col 1: Brand Info */}
           <div>
@@ -157,6 +157,10 @@ const Footer = () => {
 
         </div>
 
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400 text-center sm:text-left">
+          <span>&copy; {new Date().getFullYear()} {profile.nama_toko || 'Intan Buket'}. All rights reserved.</span>
+          <span>Artisanal Florist &amp; Gift Boutique</span>
+        </div>
       </div>
     </footer>
   );

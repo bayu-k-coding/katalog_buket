@@ -266,7 +266,7 @@ const AdminCategoriesPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">
             Kategori Buket
           </h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
@@ -285,7 +285,7 @@ const AdminCategoriesPage = () => {
           </button>
           <button
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-hover shadow-sm transition-all cursor-pointer active:scale-95"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary-hover shadow-sm transition-all cursor-pointer active:scale-95"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Kategori</span>
@@ -294,7 +294,7 @@ const AdminCategoriesPage = () => {
       </div>
 
       {/* KPI Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Kategori */}
         <div className="bg-white p-5 rounded-2xl border border-borderMuted/30 shadow-soft flex items-center justify-between">
           <div>
@@ -391,7 +391,7 @@ const AdminCategoriesPage = () => {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center gap-1.5 p-1 bg-[#F5F3EF] rounded-xl text-xs font-medium self-start md:self-auto overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1.5 p-1 bg-[#F5F3EF] rounded-xl text-xs font-medium w-full md:w-auto overflow-x-auto no-scrollbar">
           <button
             onClick={() => setFilterType('all')}
             className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
@@ -455,8 +455,84 @@ const AdminCategoriesPage = () => {
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+          <>
+            {/* Mobile Card List View */}
+            <div className="md:hidden divide-y divide-gray-100">
+              {filteredCategories.map((cat) => {
+                const productCount = Number(cat.products_count || 0);
+                const hasProducts = productCount > 0;
+
+                return (
+                  <div key={cat.id_kategori} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                          {cat.nama_kategori ? cat.nama_kategori.charAt(0).toUpperCase() : 'K'}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-bold text-gray-900 block text-sm truncate">
+                            {cat.nama_kategori}
+                          </span>
+                          <span className="text-[11px] text-textMuted block">
+                            ID #{cat.id_kategori} • {productCount} Varian Buket
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        <Link
+                          to={`/katalog?kategori=${cat.id_kategori}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="p-1.5 text-gray-500 hover:text-primary rounded-lg"
+                          title="Pratinjau"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </Link>
+                        <button
+                          onClick={() => handleOpenEdit(cat)}
+                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg cursor-pointer"
+                          title="Ubah"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => setDeleteConfirmCat(cat)}
+                          className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"
+                          title="Hapus"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {cat.deskripsi && (
+                      <p className="text-gray-600 text-xs leading-relaxed line-clamp-2">
+                        {cat.deskripsi}
+                      </p>
+                    )}
+
+                    <div>
+                      {hasProducts ? (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          <span>Aktif di Katalog</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                          <span>Belum Ada Produk</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
               <thead className="bg-[#FBF9F6] border-b border-gray-100 text-textMuted uppercase font-bold text-[10px] tracking-wider">
                 <tr>
                   <th className="px-6 py-4">Kategori Buket</th>
@@ -571,7 +647,8 @@ const AdminCategoriesPage = () => {
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </div>
 

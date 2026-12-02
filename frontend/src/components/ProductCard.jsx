@@ -57,43 +57,43 @@ const ProductCard = ({ product }) => {
         </div>
 
         {/* Category Pill Tag */}
-        <span className="absolute top-3 left-3 bg-[#FBF9F6]/90 backdrop-blur-sm text-textMuted text-[11px] font-semibold px-2.5 py-1 rounded-full border border-borderMuted/30 shadow-sm">
+        <span className="absolute top-2 left-2 sm:top-3 sm:left-3 max-w-[56%] truncate bg-[#FBF9F6]/90 backdrop-blur-sm text-textMuted text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-borderMuted/30 shadow-sm">
           {product.nama_kategori}
         </span>
 
         {/* Availability Status Badge */}
         {isUnavailable ? (
-          <span className="absolute top-3 right-3 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
-            Tidak Tersedia
+          <span className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-red-600 text-white text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-sm">
+            Habis
           </span>
         ) : (
-          <span className="absolute top-3 right-3 bg-secondary/90 backdrop-blur-sm text-white text-[11px] font-medium px-2 py-0.5 rounded-full shadow-sm">
+          <span className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-secondary/90 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-full shadow-sm">
             Tersedia
           </span>
         )}
       </Link>
 
       {/* Product Body */}
-      <div className="p-4 sm:p-5 flex flex-col flex-1">
+      <div className="p-3 sm:p-5 flex flex-col flex-1">
         {/* Sold count */}
-        <div className="flex items-center gap-1.5 text-xs text-textMuted mb-2">
-          <ShoppingBag className="w-3.5 h-3.5 text-primary" />
+        <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-textMuted mb-1.5 sm:mb-2">
+          <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" />
           <span>Terjual {product.sold_count ?? 0}</span>
         </div>
 
         {/* Product Title */}
         <Link
           to={`/katalog/${product.id_produk}`}
-          className="font-playfair font-semibold text-base sm:text-lg text-[#1B1C1A] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-3 flex-1"
+          className="font-playfair font-semibold text-sm sm:text-lg text-[#1B1C1A] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2.5 sm:mb-3 flex-1"
         >
           {product.nama_produk}
         </Link>
 
         {/* Price & CTA Action */}
-        <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2 mt-auto">
-          <div>
-            <span className="text-[10px] text-textMuted uppercase tracking-wider block font-medium">Harga</span>
-            <span className="font-sans font-bold text-base sm:text-lg text-primary">
+        <div className="pt-2.5 sm:pt-3 border-t border-gray-100 flex items-center justify-between gap-2 mt-auto">
+          <div className="min-w-0">
+            <span className="text-[9px] sm:text-[10px] text-textMuted uppercase tracking-wider block font-medium">Harga</span>
+            <span className="font-sans font-bold text-sm sm:text-lg text-primary block truncate">
               {formatRupiah(product.harga)}
             </span>
           </div>
@@ -101,7 +101,7 @@ const ProductCard = ({ product }) => {
           <button
             onClick={handleAddToCart}
             disabled={isUnavailable}
-            className={`flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shadow-sm ${
+            className={`shrink-0 flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold transition-all shadow-sm cursor-pointer ${
               isUnavailable
                 ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                 : added

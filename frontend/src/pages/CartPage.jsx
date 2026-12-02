@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Trash2, ShoppingBag, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Trash2, ShoppingBag, ArrowRight, ArrowLeft, Gift } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { formatRupiah } from '../components/ProductCard';
 
@@ -10,8 +10,8 @@ const CartPage = () => {
 
   if (cart.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-        <div className="bg-white rounded-3xl p-12 border border-borderMuted/40 shadow-soft max-w-lg mx-auto">
+      <div className="max-w-4xl mx-auto px-4 py-14 sm:py-20 text-center">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-borderMuted/40 shadow-soft max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-full bg-primary-subtle text-primary flex items-center justify-center mx-auto mb-4">
             <ShoppingBag className="w-8 h-8" />
           </div>
@@ -32,18 +32,18 @@ const CartPage = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-playfair text-3xl font-bold text-gray-900">Keranjang Belanja</h1>
+          <h1 className="font-playfair text-2xl sm:text-3xl font-bold text-gray-900">Keranjang Belanja</h1>
           <p className="text-textMuted text-xs sm:text-sm mt-1">
             Ada <strong className="text-gray-900">{totalItems}</strong> item dalam keranjang Anda
           </p>
         </div>
         <button
           onClick={clearCart}
-          className="text-xs text-red-600 hover:text-red-700 font-medium flex items-center gap-1"
+          className="text-xs text-red-600 hover:text-red-700 font-medium flex items-center gap-1 px-3 py-1.5 rounded-xl hover:bg-red-50 transition-colors cursor-pointer"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Kosongkan</span>
@@ -51,65 +51,88 @@ const CartPage = () => {
       </div>
 
       {/* Cart Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
         {/* Left: Cart Items List */}
         <div className="lg:col-span-8 space-y-4">
           <div className="bg-white rounded-3xl border border-borderMuted/40 shadow-soft overflow-hidden divide-y divide-gray-100">
             {cart.map((item) => (
-              <div key={item.id_produk} className="p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4">
-                {/* Placeholder Thumbnail (Tanpa Gambar Foto) */}
-                <Link to={`/katalog/${item.id_produk}`} className="w-16 h-16 rounded-2xl bg-[#EDE9E4] shrink-0 border border-borderMuted/40 flex flex-col items-center justify-center text-textMuted group hover:bg-[#E5E0D9] transition-colors">
-                  <span className="text-[10px] font-bold tracking-wider text-textMuted uppercase">IMG</span>
+              <div key={item.id_produk} className="p-4 sm:p-6 flex items-start sm:items-center gap-3.5 sm:gap-4">
+                {/* Product Thumbnail */}
+                <Link
+                  to={`/katalog/${item.id_produk}`}
+                  className="w-20 h-20 sm:w-20 sm:h-20 rounded-2xl bg-[#EDE9E4] shrink-0 border border-borderMuted/40 overflow-hidden flex items-center justify-center text-textMuted group hover:opacity-90 transition-opacity"
+                >
+                  {item.foto ? (
+                    <img
+                      src={item.foto}
+                      alt={item.nama_produk}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        if (e.currentTarget.nextElementSibling) {
+                          e.currentTarget.nextElementSibling.style.display = 'flex';
+                        }
+                      }}
+                    />
+                  ) : null}
+                  <div
+                    style={{ display: item.foto ? 'none' : 'flex' }}
+                    className="w-full h-full flex-col items-center justify-center text-primary bg-[#EDE9E4]"
+                  >
+                    <Gift className="w-5 h-5" />
+                  </div>
                 </Link>
 
-                {/* Info */}
-                <div className="flex-1 text-center sm:text-left min-w-0">
-                  <Link
-                    to={`/katalog/${item.id_produk}`}
-                    className="font-playfair font-semibold text-base text-gray-900 hover:text-primary transition-colors line-clamp-1"
-                  >
-                    {item.nama_produk}
-                  </Link>
-                  <p className="text-xs text-textMuted mt-0.5">
-                    Harga: {formatRupiah(item.harga)}
-                  </p>
-                  <p className="text-xs font-bold text-primary mt-1">
-                    Subtotal: {formatRupiah(item.harga * item.jumlah)}
-                  </p>
-                </div>
-
-                {/* Quantity Controls */}
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center border border-borderMuted/60 rounded-xl bg-[#F5F3F0]">
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.id_produk, -1)}
-                      className="px-3 py-1 text-sm font-bold text-gray-600 hover:text-primary transition-colors"
+                {/* Info & Mobile Controls Wrapper */}
+                <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <Link
+                      to={`/katalog/${item.id_produk}`}
+                      className="font-playfair font-semibold text-sm sm:text-base text-gray-900 hover:text-primary transition-colors line-clamp-2"
                     >
-                      -
-                    </button>
-                    <span className="w-8 text-center text-xs font-bold text-gray-900">
-                      {item.jumlah}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.id_produk, 1)}
-                      className="px-3 py-1 text-sm font-bold text-gray-600 hover:text-primary transition-colors"
-                    >
-                      +
-                    </button>
+                      {item.nama_produk}
+                    </Link>
+                    <p className="text-[11px] sm:text-xs text-textMuted mt-0.5">
+                      Harga: {formatRupiah(item.harga)}
+                    </p>
+                    <p className="text-xs font-bold text-primary mt-1">
+                      Subtotal: {formatRupiah(item.harga * item.jumlah)}
+                    </p>
                   </div>
 
-                  {/* Remove Button */}
-                  <button
-                    type="button"
-                    onClick={() => removeFromCart(item.id_produk)}
-                    className="p-2 text-gray-400 hover:text-red-600 rounded-lg transition-colors"
-                    title="Hapus dari keranjang"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {/* Quantity Controls */}
+                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                    <div className="flex items-center border border-borderMuted/60 rounded-xl bg-[#F5F3F0]">
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(item.id_produk, -1)}
+                        className="px-3 py-1 text-sm font-bold text-gray-600 hover:text-primary transition-colors cursor-pointer"
+                      >
+                        -
+                      </button>
+                      <span className="w-8 text-center text-xs font-bold text-gray-900">
+                        {item.jumlah}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(item.id_produk, 1)}
+                        className="px-3 py-1 text-sm font-bold text-gray-600 hover:text-primary transition-colors cursor-pointer"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    {/* Remove Button */}
+                    <button
+                      type="button"
+                      onClick={() => removeFromCart(item.id_produk)}
+                      className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      title="Hapus dari keranjang"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -125,7 +148,7 @@ const CartPage = () => {
         </div>
 
         {/* Right: Order Summary Panel */}
-        <div className="lg:col-span-4 bg-white p-6 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-6">
+        <div className="lg:col-span-4 bg-white p-5 sm:p-8 rounded-3xl border border-borderMuted/40 shadow-soft space-y-6 lg:sticky lg:top-28">
           <h3 className="font-playfair font-bold text-lg text-gray-900 border-b border-gray-100 pb-3">
             Ringkasan Belanja
           </h3>
@@ -155,7 +178,7 @@ const CartPage = () => {
           <button
             type="button"
             onClick={() => navigate('/checkout')}
-            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-primary text-white font-bold text-xs rounded-2xl hover:bg-primary-hover shadow-elevated transition-all active:scale-95"
+            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-primary text-white font-bold text-xs rounded-2xl hover:bg-primary-hover shadow-elevated transition-all active:scale-95 cursor-pointer"
           >
             <span>Lanjut ke Checkout</span>
             <ArrowRight className="w-4 h-4" />

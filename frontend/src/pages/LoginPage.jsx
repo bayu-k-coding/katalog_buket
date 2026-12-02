@@ -61,8 +61,8 @@ const LoginPage = () => {
   }
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-surface">
-      <div className="max-w-md w-full bg-white p-8 sm:p-10 rounded-3xl border border-borderMuted/40 shadow-elevated space-y-6">
+    <div className="min-h-[85vh] flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 bg-surface">
+      <div className="max-w-md w-full bg-white p-6 sm:p-10 rounded-3xl border border-borderMuted/40 shadow-elevated space-y-6">
 
         {/* Brand Header */}
         <div className="text-center space-y-2">
